@@ -1,0 +1,320 @@
+package week_04;
+
+import java.security.KeyPair;
+import java.security.PublicKey;
+import javax.swing.JOptionPane;
+
+public class frm_Alice extends javax.swing.JFrame {
+
+    private KeyPair myKeys;     // cặp khóa DH của Alice (khóa riêng chỉ nằm trong bộ nhớ)
+    private PublicKey peerKey;  // khóa công khai của Bob
+    private byte[] secret;      // bí mật chung
+
+    public frm_Alice() {
+        initComponents();
+        setLocationRelativeTo(null);
+    }
+
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabel1 = new javax.swing.JLabel();
+        btn_generate = new javax.swing.JButton();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txt_mykey = new javax.swing.JTextArea();
+        btn_display = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txt_peerkey = new javax.swing.JTextArea();
+        btn_secret = new javax.swing.JButton();
+        jLabel11 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        txt_secret = new javax.swing.JTextArea();
+        jLabel13 = new javax.swing.JLabel();
+        txt_fingerprint = new javax.swing.JTextField();
+        jLabel15 = new javax.swing.JLabel();
+        btn_encryptkey = new javax.swing.JButton();
+        jLabel17 = new javax.swing.JLabel();
+        jLabel18 = new javax.swing.JLabel();
+        txt_deskey = new javax.swing.JTextField();
+        lbl_status = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Alice - Diffie-Hellman");
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setText("ALICE - TRAO ĐỔI KHÓA DIFFIE-HELLMAN");
+
+        btn_generate.setText("Alice's Key Generate");
+        btn_generate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_generateActionPerformed(evt);
+            }
+        });
+
+        jLabel3.setText("→ lưu data_lab4\\A.pub");
+
+        jLabel4.setText("Alice public key:");
+
+        txt_mykey.setEditable(false);
+        txt_mykey.setColumns(20);
+        txt_mykey.setLineWrap(true);
+        txt_mykey.setRows(2);
+        jScrollPane1.setViewportView(txt_mykey);
+
+        btn_display.setText("Bob's Key Display");
+        btn_display.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_displayActionPerformed(evt);
+            }
+        });
+
+        jLabel7.setText("← đọc data_lab4\\B.pub");
+
+        jLabel8.setText("Bob public key:");
+
+        txt_peerkey.setEditable(false);
+        txt_peerkey.setColumns(20);
+        txt_peerkey.setLineWrap(true);
+        txt_peerkey.setRows(2);
+        jScrollPane2.setViewportView(txt_peerkey);
+
+        btn_secret.setText("Make Secret Key");
+        btn_secret.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_secretActionPerformed(evt);
+            }
+        });
+
+        jLabel11.setText("Shared secret:");
+
+        txt_secret.setEditable(false);
+        txt_secret.setColumns(20);
+        txt_secret.setLineWrap(true);
+        txt_secret.setRows(2);
+        jScrollPane3.setViewportView(txt_secret);
+
+        jLabel13.setText("Vân tay SHA-256:");
+
+        txt_fingerprint.setEditable(false);
+
+        jLabel15.setText("(so sánh với form bên kia: phải giống nhau)");
+
+        btn_encryptkey.setText("Encrypt Secret Key");
+        btn_encryptkey.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_encryptkeyActionPerformed(evt);
+            }
+        });
+
+        jLabel17.setText("→ tạo khóa DES, lưu data_lab4\\A.txt");
+
+        jLabel18.setText("Khóa DES (HEX):");
+
+        txt_deskey.setEditable(false);
+
+        lbl_status.setText("Sẵn sàng.");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lbl_status, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(10, 10, 10)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE)
+                            .addComponent(jScrollPane2)
+                            .addComponent(jScrollPane3)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(btn_generate, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(btn_display, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(btn_secret, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(txt_fingerprint, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 390, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(btn_encryptkey, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jLabel17, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(txt_deskey, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 0, Short.MAX_VALUE)))))
+                .addGap(20, 20, 20))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btn_generate, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btn_display, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addComponent(btn_secret, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txt_fingerprint, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btn_encryptkey, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel17, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txt_deskey, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
+                .addComponent(lbl_status, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14))
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btn_generateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_generateActionPerformed
+        try {
+            myKeys = CryptoUtil.generateDhKeyPair();                     // Alice chọn tham số p, g
+            LocalExchange.savePublicKey("A.pub", myKeys.getPublic());
+            txt_mykey.setText(CryptoUtil.toBase64(myKeys.getPublic().getEncoded()));
+            txt_mykey.setCaretPosition(0);
+            secret = null;
+            txt_secret.setText("");
+            txt_fingerprint.setText("");
+            txt_deskey.setText("");
+            lbl_status.setText("<html>Đã tạo khóa Alice, lưu " + LocalExchange.path("A.pub") + " "
+                    + HistoryDao.tryInsert("Alice", "GENERATE_KEY", "SUCCESS") + "</html>");
+        } catch (Exception ex) {
+            HistoryDao.tryInsert("Alice", "GENERATE_KEY", "FAIL");
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Lỗi", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btn_generateActionPerformed
+
+    private void btn_displayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_displayActionPerformed
+        try {
+            peerKey = LocalExchange.loadPublicKey("B.pub");
+            txt_peerkey.setText(CryptoUtil.toBase64(peerKey.getEncoded()));
+            txt_peerkey.setCaretPosition(0);
+            lbl_status.setText("Đã đọc khóa công khai của Bob. " + HistoryDao.tryInsert("Alice", "READ_B.PUB", "SUCCESS"));
+        } catch (Exception ex) {
+            HistoryDao.tryInsert("Alice", "READ_B.PUB", "FAIL");
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Lỗi", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btn_displayActionPerformed
+
+    private void btn_secretActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_secretActionPerformed
+        if (myKeys == null || peerKey == null) {
+            JOptionPane.showMessageDialog(this, "Cần bấm Alice's Key Generate và Bob's Key Display trước.");
+            return;
+        }
+        try {
+            secret = CryptoUtil.sharedSecret(myKeys.getPrivate(), peerKey);
+            txt_secret.setText(CryptoUtil.toHex(secret));
+            txt_secret.setCaretPosition(0);
+            txt_fingerprint.setText(CryptoUtil.fingerprint(secret));
+            lbl_status.setText("Bí mật chung " + secret.length + " byte. " + HistoryDao.tryInsert("Alice", "MAKE_SECRET", "SUCCESS"));
+        } catch (Exception ex) {
+            HistoryDao.tryInsert("Alice", "MAKE_SECRET", "FAIL");
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Lỗi", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btn_secretActionPerformed
+
+    private void btn_encryptkeyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_encryptkeyActionPerformed
+        if (secret == null) {
+            JOptionPane.showMessageDialog(this, "Hãy bấm Make Secret Key trước.");
+            return;
+        }
+        try {
+            String desKey = CryptoUtil.toHex(CryptoUtil.deriveDesKey(secret));
+            LocalExchange.saveText("A.txt", desKey);
+            txt_deskey.setText(desKey);
+            lbl_status.setText("<html>Đã lưu khóa DES vào " + LocalExchange.path("A.txt") + " "
+                    + HistoryDao.tryInsert("Alice", "SAVE_A.TXT", "SUCCESS") + "</html>");
+        } catch (Exception ex) {
+            HistoryDao.tryInsert("Alice", "SAVE_A.TXT", "FAIL");
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Lỗi", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btn_encryptkeyActionPerformed
+
+    public static void main(String args[]) {
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        java.awt.EventQueue.invokeLater(() -> new frm_Alice().setVisible(true));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btn_display;
+    private javax.swing.JButton btn_encryptkey;
+    private javax.swing.JButton btn_generate;
+    private javax.swing.JButton btn_secret;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JLabel lbl_status;
+    private javax.swing.JTextField txt_deskey;
+    private javax.swing.JTextField txt_fingerprint;
+    private javax.swing.JTextArea txt_mykey;
+    private javax.swing.JTextArea txt_peerkey;
+    private javax.swing.JTextArea txt_secret;
+    // End of variables declaration//GEN-END:variables
+}
